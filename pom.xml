@@ -16,7 +16,7 @@
 
 
 <!-- SonarQube Configuration -->
-     <sonar.host.url>http://40.192.60.10:9000</sonar.host.url>
+     <sonar.host.url>http://16.112.180.186:9000/</sonar.host.url>
     <sonar.projectKey>library-management-system</sonar.projectKey>
     <sonar.projectName>library-management-system</sonar.projectName>
     <sonar.token>squ_2cbe2ad74b7f1600c677dd44b84d27f3f0c87115</sonar.token>
@@ -49,13 +49,13 @@
             <repository>
               <id>nexus</id>
               <name>Releases Nexus Repository</name>
-              <url>http://16.112.66.153:8081/repository/library-repo-release/</url>
+              <url>http://40.192.29.87:8081/repository/library-repo-release/</url>
             </repository>
 
             <snapshotRepository>
               <id>nexus</id>
               <name>Snapshot Nexus Repository </name>
-              <url>http://16.112.66.153:8081/repository/library-repo-snapshot/</url>
+              <url>http://40.192.29.87:8081/repository/library-repo-snapshot/</url>
             </snapshotRepository>
 </distributionManagement>
 
