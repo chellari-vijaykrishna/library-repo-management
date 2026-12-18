@@ -1,0 +1,94 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.practice</groupId>
+    <artifactId>library-management-system</artifactId>
+    <version>1.0.0</version>
+    <packaging>war</packaging>
+    <name>Library Management System</name>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <junit.version>5.11.4</junit.version>
+
+
+
+<!-- SonarQube Configuration -->
+     <sonar.host.url>http://40.192.60.10:9000</sonar.host.url>
+    <sonar.projectKey>library-management-system</sonar.projectKey>
+    <sonar.projectName>library-management-system</sonar.projectName>
+    <sonar.token>squ_2cbe2ad74b7f1600c677dd44b84d27f3f0c87115</sonar.token>
+    <sonar.java.binaries>target/classes</sonar.java.binaries>
+    <sonar.java.jdkHome>/usr/lib/jvm/java-21-amazon-corretto.x86_64</sonar.java.jdkHome>
+
+
+
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+</dependencies>
+
+
+
+<!-- Nexus Repository Configuration -->
+ <distributionManagement>
+            <repository>
+              <id>nexus</id>
+              <name>Releases Nexus Repository</name>
+              <url>http://16.112.66.153:8081/repository/library-repo-release/</url>
+            </repository>
+
+            <snapshotRepository>
+              <id>nexus</id>
+              <name>Snapshot Nexus Repository </name>
+              <url>http://16.112.66.153:8081/repository/library-repo-snapshot/</url>
+            </snapshotRepository>
+</distributionManagement>
+
+    <build>
+        <finalName>library-management-system</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration><release>21</release></configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration><failOnMissingWebXml>false</failOnMissingWebXml></configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+        </plugin>
+
+
+<plugin>
+    <groupId>org.sonarsource.scanner.maven</groupId>
+    <artifactId>sonar-maven-plugin</artifactId>
+    <version>5.1.0.4751</version>
+</plugin>
+
+
+
+        </plugins>
+    </build>
+</project>
